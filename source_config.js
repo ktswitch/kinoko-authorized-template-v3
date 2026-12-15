@@ -6,10 +6,8 @@
  */
 module.exports = {
   // Example: 'https://api.example.com/v1'
-  baseUrl: 'https://gomuraw.cool/',
+  baseUrl: 'https://example.com/api',
 
-  // Sent exactly as configured. Add an API key only through the host app's
-  // secure credential mechanism; do not commit secrets to this repository.
   headers: {
     Accept: 'application/json'
   },
@@ -23,9 +21,8 @@ module.exports = {
     book: '/books/{id}'
   },
 
-  // A tab either has a category, or subtabs that each have a category.
   tabs: [
-    { title: '人気', id: 'latest' }
+    { title: '人気', id: 'latest', category: 'latest' },
     {
       title: 'ブックマーク',
       subtabs: [
