@@ -1,10 +1,8 @@
-'use strict';
-
-const config = require('./source.config');
+const config = require('./source_config');
 
 function assertConfigured() {
   if (!config.baseUrl || config.baseUrl.indexOf('example.com') !== -1) {
-    throw new Error('請先在 source.config.js 設定你有權使用的 API baseUrl');
+    throw new Error('請先在 source_config.js 設定你有權使用的 API baseUrl');
   }
 }
 

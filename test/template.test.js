@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const config = require('../source.config');
+const config = require('../source_config');
 config.baseUrl = 'https://api.test/v1';
 
 const site = require('../site');
