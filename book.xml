@@ -1,0 +1,148 @@
+<scaffold>
+    <refresh onRefresh="onRefresh" loading="$loading">
+        <slivers>
+            <sliver-appbar expandedHeight="300" color="hex(#0000)" floating="true" pinned="true">
+                <FlexibleSpaceBar>
+                    <attr:background>
+                        <stack>
+                            <img src="$picture" headers="$pictureHeaders" fit="cover" width="infinity()" height="infinity()"/>
+                            <view width="infinity()" height="infinity()" padding="ltrb(16,64,16,16)">
+                                <column>
+                                    <text lines="2" overflow="ellipsis">
+                                        <span size="20" color="hex(#FFFFFF)">$title</span>
+                                    </text>
+                                    <text lines="2" overflow="ellipsis">
+                                        <span size="12" color="hex(#FFFFFF)">$subtitle</span>
+                                    </text>
+                                    <expanded>
+                                        <text lines="6" overflow="ellipsis">
+                                            <span size="12" color="hex(#FFFFFF)">$summary</span>
+                                        </text>
+                                    </expanded>
+                                    <text lines="2" overflow="ellipsis">
+                                        <if candidate="isNotNull($tags)">
+                                            <for array="$tags">
+                                                <span alignment="middle">
+                                                    <button type="text" tapTargetSize="shrinkWrap" minimumSize="zero" padding="ltrb(3,1,3,1)">
+                                                        <attr:onPressed>
+                                                            <callback function="onTagPressed" args="array($item)"/>
+                                                        </attr:onPressed>
+                                                        <view color="hex(#0009)" padding="ltrb(4,2,4,2)">
+                                                            <text size="10" color="hex(#FFFFFF)">${item}</text>
+                                                        </view>
+                                                    </button>
+                                                </span>
+                                            </for>
+                                        </if>
+                                    </text>
+                                </column>
+                            </view>
+                        </stack>
+                    </attr:background>
+                    <text lines="1"><span size="1" color="hex(#0000)"> </span></text>
+                </FlexibleSpaceBar>
+                <attr:leading>
+                    <button type="icon" onPressed="onBackPressed">
+                        <icon color="hex(#FFFFFF)">arrow_back</icon>
+                    </button>
+                </attr:leading>
+                <attr:actions>
+                    <if candidate="isNotNull($sourceUrl)">
+                        <button type="icon" onPressed="onSourcePressed">
+                            <icon color="hex(#FFFFFF)">open_in_browser</icon>
+                        </button>
+                    </if>
+                    <if candidate="isNotNull($downloadUrl)">
+                        <button type="icon" onPressed="onArchivePressed">
+                            <icon color="hex(#FFFFFF)">file_download</icon>
+                        </button>
+                    </if>
+                    <button type="icon" onPressed="onFavoritePressed">
+                        <if candidate="js(isFavorite)">
+                            <icon color="red">favorite</icon>
+                        </if>
+                        <else><icon color="hex(#FFFFFF)">favorite</icon></else>
+                    </button>
+                </attr:actions>
+            </sliver-appbar>
+
+            <sliver-list-view itemCount="1">
+                <attr:builder>
+                    <Function returnType="Widget">
+                        <view color="color(canvas)" height="48" padding="ltrb(10,0,10,0)">
+                            <row>
+                                <icon color="color(primary)">bookmark</icon>
+                                <text text="loc(chapters)"/>
+                                <expanded>
+                                    <if candidate="isNotNull($last)"><text>$last</text></if>
+                                </expanded>
+                                <menu-button onSelected="onOrderSelected">
+                                    <attr:icon><icon color="color(primary)">sort</icon></attr:icon>
+                                    <attr:items>
+                                        <menu-item value="true">
+                                            <text><view width="36"><if candidate="$reverse"><icon color="color(primary)">check</icon></if></view><span text="loc(reverse_order)"/></text>
+                                        </menu-item>
+                                        <menu-item value="false">
+                                            <text><view width="36"><if candidate="not($reverse)"><icon color="color(primary)">check</icon></if></view><span text="loc(order)"/></text>
+                                        </menu-item>
+                                    </attr:items>
+                                </menu-button>
+                                <switch axis="horizontal">
+                                    <if candidate="$editing">
+                                        <button padding="ltrb(8,13,8,8)" type="icon" color="color(primary)" onPressed="onClearPressed"><icon>clear</icon></button>
+                                    </if>
+                                    <else><view/></else>
+                                </switch>
+                                <switch axis="horizontal">
+                                    <if candidate="$editing">
+                                        <button padding="ltrb(8,13,8,8)" type="icon" color="color(primary)" onPressed="onCheckPressed"><icon>check</icon></button>
+                                    </if>
+                                    <else><view/></else>
+                                </switch>
+                                <switch axis="horizontal">
+                                    <if candidate="not($editing)">
+                                        <button padding="ltrb(8,13,8,8)" type="icon" color="color(primary)" onPressed="onDownloadPressed"><icon>file_download</icon></button>
+                                    </if>
+                                    <else><view/></else>
+                                </switch>
+                            </row>
+                        </view>
+                    </Function>
+                </attr:builder>
+            </sliver-list-view>
+
+            <sliver-list-view itemCount="length(${list})">
+                <attr:builder>
+                    <Function returnType="Widget">
+                        <script>
+                            set("index", switch($reverse, minus(length(${list}), ${args[1]}, 1), ${args[1]}))
+                            set("item", ${list[index]})
+                        </script>
+                        <list-item>
+                            <attr:onTap><callback function="onPressed" args="array($index)"/></attr:onTap>
+                            <attr:leading>
+                                <img src="${item.picture}" headers="${item.pictureHeaders}" width="48" height="64" fit="cover"/>
+                            </attr:leading>
+                            <attr:title><text>${item.title}</text></attr:title>
+                            <if candidate="isNotNull(${item.subtitle})">
+                                <attr:subtitle><text>${item.subtitle}</text></attr:subtitle>
+                            </if>
+                            <attr:trailing>
+                                <view width="26" height="26" alignment="center">
+                                    <switch>
+                                        <if candidate="$editing">
+                                            <if candidate="js(isSelected, $index)"><icon color='color("primary")'>radio_button_checked</icon></if>
+                                            <else candidate="js(isDownloaded, $index)"><icon>check</icon></else>
+                                            <else><icon>radio_button_unchecked</icon></else>
+                                        </if>
+                                        <else><view/></else>
+                                    </switch>
+                                </view>
+                            </attr:trailing>
+                        </list-item>
+                    </Function>
+                </attr:builder>
+            </sliver-list-view>
+        </slivers>
+    </refresh>
+</scaffold>
