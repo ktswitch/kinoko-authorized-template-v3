@@ -25,7 +25,7 @@ module.exports = {
 
   // A tab either has a category, or subtabs that each have a category.
   tabs: [
-    { title: '人気', id: 'latest', url: url('/hot.html') },
+    { title: '人気', id: 'latest', url: url('/hot.html') }
     {
       title: 'ブックマーク',
       subtabs: [
