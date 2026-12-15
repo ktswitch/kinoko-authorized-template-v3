@@ -1,5 +1,3 @@
-'use strict';
-
 const fetchBook = require('./book_fetch');
 
 class AuthorizedSourceProcessor extends Processor {

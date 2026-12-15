@@ -6,7 +6,7 @@
 
 ```text
 config.json          插件入口、搜尋擴充、Processor
-source.config.js     API 位址、分類、端點與快取設定
+source_config.js     API 位址、分類、端點與快取設定
 index.js/.xml        首頁分頁
 subtabs.js/.xml      子分類分頁
 main.js/.xml         分類列表、快取、重新整理、載入更多
@@ -19,12 +19,12 @@ site.js              API URL 組裝與相對網址解析
 text.js              文字清理
 ```
 
-畫面採「同名 JS controller + XML view」配對；與來源有關的差異集中在 `source.config.js` 和 `book_fetch.js` 的 `map*` 函式。
+畫面採「同名 JS controller + XML view」配對；與來源有關的差異集中在 `source_config.js` 和 `book_fetch.js` 的 `map*` 函式。
 
 ## 快速開始
 
 1. 修改 `config.json` 的插件名稱。
-2. 修改 `source.config.js`：
+2. 修改 `source_config.js`：
    - `baseUrl`：你的授權 API 根網址。
    - `tabs`：分類 ID 與顯示名稱。
    - `endpoints`：必要時調整 API 路徑。

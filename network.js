@@ -1,6 +1,4 @@
-'use strict';
-
-const config = require('./source.config');
+const config = require('./source_config');
 
 const MAX_CONCURRENT_REQUESTS = 2;
 const MIN_REQUEST_INTERVAL_MS = 250;

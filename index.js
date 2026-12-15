@@ -1,6 +1,4 @@
-'use strict';
-
-const config = require('./source.config');
+const config = require('./source_config');
 
 class IndexController extends Controller {
   load() {

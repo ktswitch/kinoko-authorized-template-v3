@@ -1,7 +1,5 @@
-'use strict';
-
 const api = require('./book_fetch');
-const config = require('./source.config');
+const config = require('./source_config');
 
 class MainController extends Controller {
   load(data) {

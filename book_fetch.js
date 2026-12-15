@@ -1,5 +1,3 @@
-'use strict';
-
 /**
  * Adapter between an authorized JSON API and KINOKO's data model.
  *

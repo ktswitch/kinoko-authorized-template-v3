@@ -1,5 +1,3 @@
-'use strict';
-
 const api = require('./book_fetch');
 
 const HISTORY_KEY = 'search-history';
