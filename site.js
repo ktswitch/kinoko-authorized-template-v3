@@ -35,6 +35,7 @@ function endpoint(name, replacements) {
 
 function resolveUrl(value) {
   if (!value) return null;
+  if (/^https?:\/\//.test(String(value))) return String(value);
   assertConfigured();
   return new URL(String(value), config.baseUrl.replace(/\/?$/, '/')).toString();
 }
