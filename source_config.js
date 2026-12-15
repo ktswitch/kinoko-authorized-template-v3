@@ -6,7 +6,7 @@
  */
 module.exports = {
   // Example: 'https://api.example.com/v1'
-  baseUrl: 'https://example.com/api',
+  baseUrl: 'https://gomuraw.cool/',
 
   // Sent exactly as configured. Add an API key only through the host app's
   // secure credential mechanism; do not commit secrets to this repository.
