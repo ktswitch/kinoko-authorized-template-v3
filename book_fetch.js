@@ -90,7 +90,66 @@ function mapBook(payload) {
   return book;
 }
 
+
+function isDemoMode() {
+  return !site.config.baseUrl || site.config.baseUrl.indexOf('example.com') !== -1;
+}
+
+const DEMO_ITEMS = [
+  { id: 'example-1', title: '範例作品 1', subtitle: '範例作者 A', coverUrl: 'https://placehold.co/300x400/png?text=Example+1', sourceUrl: 'https://example.com/books/example-1' },
+  { id: 'example-2', title: '範例作品 2', subtitle: '範例作者 B', coverUrl: 'https://placehold.co/300x400/png?text=Example+2', sourceUrl: 'https://example.com/books/example-2' },
+  { id: 'example-3', title: '範例作品 3', subtitle: '範例作者 C', coverUrl: 'https://placehold.co/300x400/png?text=Example+3', sourceUrl: 'https://example.com/books/example-3' },
+  { id: 'example-4', title: '範例作品 4', subtitle: '範例作者 D', coverUrl: 'https://placehold.co/300x400/png?text=Example+4', sourceUrl: 'https://example.com/books/example-4' },
+  { id: 'example-5', title: '範例作品 5', subtitle: '範例作者 E', coverUrl: 'https://placehold.co/300x400/png?text=Example+5', sourceUrl: 'https://example.com/books/example-5' },
+  { id: 'example-6', title: '範例作品 6', subtitle: '範例作者 F', coverUrl: 'https://placehold.co/300x400/png?text=Example+6', sourceUrl: 'https://example.com/books/example-6' }
+];
+
+function demoCatalog(query) {
+  const items = query ? DEMO_ITEMS.filter(function (item) {
+    return item.title.indexOf(query) !== -1 || item.subtitle.indexOf(query) !== -1;
+  }) : DEMO_ITEMS;
+  return mapCatalogPage({ items: items, hasMore: false });
+}
+
+function demoBook(id) {
+  const item = DEMO_ITEMS.filter(function (entry) { return entry.id === String(id); })[0] || DEMO_ITEMS[0];
+  return mapBook({
+    id: item.id,
+    title: item.title,
+    subtitle: item.subtitle,
+    summary: '這是範例簡介，用來確認插件列表、詳情與章節頁面的顯示格式。',
+    coverUrl: item.coverUrl,
+    tags: ['範例', 'Demo'],
+    sourceUrl: item.sourceUrl,
+    downloadUrl: null,
+    chapters: [
+      {
+        id: 'chapter-1',
+        title: '第 1 話',
+        subtitle: '範例章節',
+        coverUrl: item.coverUrl,
+        pages: [
+          { url: 'https://placehold.co/800x1200/png?text=Page+1' },
+          { url: 'https://placehold.co/800x1200/png?text=Page+2' },
+          { url: 'https://placehold.co/800x1200/png?text=Page+3' }
+        ]
+      },
+      {
+        id: 'chapter-2',
+        title: '第 2 話',
+        subtitle: '範例章節',
+        coverUrl: item.coverUrl,
+        pages: [
+          { url: 'https://placehold.co/800x1200/png?text=Page+4' },
+          { url: 'https://placehold.co/800x1200/png?text=Page+5' }
+        ]
+      }
+    ]
+  });
+}
+
 async function fetchCatalog(category, page) {
+  if (isDemoMode()) return demoCatalog();
   const url = site.apiUrl(site.endpoint('catalog'), {
     category: category,
     page: page,
@@ -100,6 +159,7 @@ async function fetchCatalog(category, page) {
 }
 
 async function fetchSearch(query, page) {
+  if (isDemoMode()) return demoCatalog(query);
   const url = site.apiUrl(site.endpoint('search'), {
     q: query,
     page: page,
@@ -109,6 +169,7 @@ async function fetchSearch(query, page) {
 }
 
 async function fetchBook(id) {
+  if (isDemoMode()) return demoBook(id);
   const url = site.apiUrl(site.endpoint('book', { id: id }));
   return mapBook(await requestJson(url));
 }

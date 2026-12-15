@@ -22,14 +22,6 @@ module.exports = {
   },
 
   tabs: [
-    { title: '人気', id: 'latest', category: 'latest' },
-    {
-      title: 'ブックマーク',
-      subtabs: [
-        { title: '分類 A', id: 'category-a', category: 'category-a' },
-        { title: '分類 B', id: 'category-b', category: 'category-b' }
-      ]
-    },
-    { title: '履歴', id: 'popular', category: 'popular' }
+    { title: '人気', id: 'hot', category: 'hot' }
   ]
 };
